@@ -727,7 +727,7 @@ async function verileriYukle() {
         const [hR, cR, iR, kR] = await Promise.all([
             db.from('euromat_hesaplar').select('*').order('ad'),
             db.from('euromat_cariler').select('*').order('ad'),
-            db.from('euromat_islemler').select('*').order('tarih', { ascending: false }),
+            db.from('euromat_islemler').select('*').order('tarih', { ascending: false }).order('id', { ascending: false }),
             db.from('euromat_kategoriler').select('*').order('ad')
         ]);
 
@@ -1358,6 +1358,7 @@ function filtrele() {
     const bit = document.getElementById('fBit').value;
 
     return islemler.filter(t => {
+        if (t.beklenen) return false;   // planlananlar bu listede görünmez, sadece gerçekleşen hareketler
         if (tur !== 'ALL' && t.tur !== tur) return false;
         if (kat !== 'ALL') {
             if (kat.startsWith('ALT::')) {
