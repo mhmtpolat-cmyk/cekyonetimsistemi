@@ -584,6 +584,29 @@
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0eWFobGluc3dqeXVlbGZ6aGRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ1MjMyMTgsImV4cCI6MjEwMDA5OTIxOH0.t26FeU6JU6Ip5LTZpk5MflT8rxIgfXldTvks5GmaKpA'; 
     const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// Oturumu güvenle alır: süresi dolmuş/dolmak üzereyse yeniler, geçici ağ hatasında bir kez daha dener.
+// (Sayfa yenilenince eski/süresi dolmuş jeton yüzünden boş ekran veya zorunlu yeniden giriş olmasın diye)
+async function oturumAl() {
+    for (let deneme = 0; deneme < 2; deneme++) {
+        try {
+            const { data, error } = await db.auth.getSession();
+            let session = data ? data.session : null;
+            if (error && !session) throw error;
+            if (session && session.expires_at && session.expires_at * 1000 - Date.now() < 90000) {
+                const r = await db.auth.refreshSession();
+                if (r.data && r.data.session) session = r.data.session;
+                else if (r.error && /fetch|network|timeout/i.test(r.error.message || '')) throw r.error;
+                else session = null;   // yenileme gerçekten reddedildi → giriş gerekli
+            }
+            return session;
+        } catch (e) {
+            if (deneme === 1) return null;
+            await new Promise(res => setTimeout(res, 800));
+        }
+    }
+    return null;
+}
+
     // Kullanıcı adı -> e-posta dönüşümü için kullanılan sabit alan adı
     const EMAIL_DOMAIN = '@cekyonetim.local';
 
@@ -734,7 +757,7 @@
     // Sayfa açıldığında: oturum var mı diye Supabase'e sor
     window.onload = async function() {
         try {
-            const { data: { session } } = await db.auth.getSession();
+            const session = await oturumAl();
 
             if (session && session.user) {
                 // Oturum geçerli, kullanıcı bilgilerini tazele
