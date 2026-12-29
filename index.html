@@ -229,6 +229,65 @@
         .vade-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.10); }
         .vade-durum { font-size: 10.5px; font-weight: 600; margin-top: 5px; text-align: center; }
 
+        /* Tıklanabilir çek numarası */
+        .cek-no { color: var(--accent); font-weight: 600; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; text-decoration: underline; text-decoration-color: #bfdbfe; text-underline-offset: 3px; }
+        .cek-no:hover { text-decoration-color: var(--accent); }
+        .btn-menu.aktif { background: rgba(255,255,255,.13); color: #fff; }
+
+        /* Bu ay aldıklarımız / verdiklerimiz */
+        .ay-liste { max-height: 430px; overflow-y: auto; }
+        .ay-firma { padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .ay-firma:last-child { border-bottom: none; }
+        .ay-firma-ust { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; }
+        .ay-firma-ust .ad { cursor: pointer; }
+        .ay-cek { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; font-size: 12px; color: var(--muted); padding: 4px 0 0 10px; }
+        .ay-cek .t { text-align: right; color: var(--text); white-space: nowrap; }
+        .ay-toplam { margin-top: 12px; padding-top: 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+        .ay-toplam strong { font-size: 19px; }
+
+        /* Açılır aylar */
+        .ay-blok { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+        .ay-blok > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.1fr 1fr 1fr 20px; gap: 12px; align-items: center; padding: 12px 15px; background: #f8fafc; font-size: 13px; }
+        .ay-blok > summary::-webkit-details-marker { display: none; }
+        .ay-blok[open] > summary { border-bottom: 1px solid var(--border); }
+        .ay-blok[open] > summary .ok { transform: rotate(180deg); }
+        .ay-blok .ok { color: var(--faint); font-size: 11px; transition: .15s; }
+        .ay-blok .ay-ad { font-weight: 700; font-size: 14px; }
+        .ay-blok .s { font-size: 11px; color: var(--muted); display: block; }
+        .ay-ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 15px; }
+        .ay-ikili h4 { margin: 0 0 8px 0; font-size: 12.5px; font-weight: 700; }
+        .ay-ikili .cek-table, .mini-tablo { min-width: 0; }
+        .ay-ikili .cek-table th, .ay-ikili .cek-table td { padding: 8px 9px; font-size: 12px; }
+        .genel-serit { display: grid; grid-template-columns: 1.1fr 1fr 1fr 20px; gap: 12px; align-items: center; padding: 13px 15px; border-radius: 10px; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; }
+        .genel-serit .s { font-size: 11px; font-weight: 400; color: #cbd5e1; display: block; }
+
+        /* Rapor ekranı */
+        .rapor-aciklama { font-size: 13px; color: var(--muted); margin: 0 0 14px 0; }
+        .rapor-arac { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+        .rapor-arac select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; background: #fff; }
+        .rapor-satir { cursor: pointer; }
+        .rapor-satir .ok { color: var(--faint); font-size: 10px; margin-right: 7px; }
+        .rapor-detay > td { background: #f8fafc; padding: 14px !important; }
+        .uclu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .uclu h4 { margin: 0 0 6px 0; font-size: 12px; font-weight: 700; }
+        .uclu .ay-cek { padding-left: 0; grid-template-columns: auto 1fr auto; }
+
+        /* Çek bilgi penceresi */
+        .cb-ust { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .cb-tutar { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+        .cb-yol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .cb-kutu { border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: #f8fafc; }
+        .cb-kutu .e { font-size: 11px; color: var(--muted); font-weight: 600; }
+        .cb-kutu .d { font-size: 14.5px; font-weight: 700; margin: 3px 0; overflow-wrap: anywhere; }
+        .cb-kutu .a { font-size: 12.5px; color: var(--secondary); }
+        .cb-satir { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+        .cb-satir span { color: var(--muted); } .cb-satir strong { text-align: right; }
+
+        /* Kayıtlı taslaklar */
+        .taslak-kayit { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 7px; font-size: 13px; }
+        .taslak-kayit.acik { border-color: var(--accent); background: var(--accent-soft); }
+        .taslak-kayit .a { font-size: 11.5px; color: var(--muted); }
+
         /* Rapor sekmesi */
         .rapor-sekme { display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 18px; }
         .rapor-tab { padding: 10px 16px; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; font-family: inherit; transition: .16s; }
@@ -239,12 +298,15 @@
         @media (max-width: 900px) {
             body { padding: 12px; }
             .cek-layout { flex-direction: column; }
+            .cek-main { width: 100%; } .agenda-grid > *, .charts-container > *, .ay-ikili > * { min-width: 0; }
             .cek-sidebar { width: 100%; position: relative; top: 0; flex-direction: row; flex-wrap: wrap; }
             .cek-sidebar .btn-menu { width: auto; flex: 1 1 46%; justify-content: center; text-align: center; }
             .user-badge, .side-baslik, .side-ayrac, .side-etiket { flex: 1 1 100%; }
             .side-ayrac, .side-etiket { display: none; }
             .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-            .agenda-grid, .charts-container { grid-template-columns: 1fr; }
+            .agenda-grid, .charts-container, .ay-ikili, .uclu, .cb-yol { grid-template-columns: 1fr; }
+            .rapor-sekme { overflow-x: auto; } .rapor-tab { white-space: nowrap; }
+            .ay-blok > summary, .genel-serit { grid-template-columns: 1fr 1fr 16px; } .ay-blok > summary .ay-ad, .genel-serit .ay-ad { grid-column: 1 / -1; }
             .header h1 { font-size: 18px; }
             .search-input { width: 100%; }
             .cari-layout { flex-direction: column; height: auto; }
@@ -286,6 +348,9 @@
         <div class="side-baslik"><div class="logo">💳</div> Çek Yönetimi</div>
         <div class="user-badge" id="aktifKullaniciGosterge"><div class="avatar">?</div> <span>Oturum yok</span></div>
 
+        <button class="btn-menu aktif" id="mnAna" onclick="gorunumAc('ana')"><i class="fa-solid fa-house"></i> Ana Sayfa</button>
+        <button class="btn-menu" id="mnRapor" onclick="gorunumAc('rapor')"><i class="fa-solid fa-chart-column"></i> Raporlar</button>
+
         <div class="side-etiket">Çek İşlemleri</div>
         <button class="btn-menu btn-giris" onclick="openModal('modalCekGiris')"><i class="fa-solid fa-arrow-down-to-bracket"></i> Çek Girişi</button>
         <button class="btn-menu btn-cikis" onclick="openModal('modalCekCikis')"><i class="fa-solid fa-arrow-up-from-bracket"></i> Çek Çıkışı</button>
@@ -301,7 +366,6 @@
         <div class="side-ayrac"></div>
 
         <div class="side-etiket">Araçlar</div>
-        <button class="btn-menu" onclick="openModal('modalIstatistik'); renderRaporlar();"><i class="fa-solid fa-chart-column"></i> Raporlar</button>
         <button class="btn-menu" onclick="openModal('modalVadeHesapla')"><i class="fa-solid fa-clock"></i> Vade Hesapla</button>
 
         <div class="side-ayrac"></div>
@@ -319,6 +383,7 @@
     </div>
 
     <div class="cek-main">
+      <div id="v-ana">
         <div class="header">
             <div>
                 <h1>Çek Yönetim Sistemi</h1>
@@ -356,6 +421,17 @@
 
         <div class="agenda-grid">
             <div class="agenda-box">
+                <h2 style="color:var(--success);"><i class="fa-solid fa-arrow-down"></i> Bu Ay Aldıklarımız <span class="buAyAdi" style="font-size:12px; font-weight:400; color:var(--muted);"></span></h2>
+                <div id="buAyAlinan"></div>
+            </div>
+            <div class="agenda-box">
+                <h2 style="color:var(--danger);"><i class="fa-solid fa-arrow-up"></i> Bu Ay Verdiklerimiz <span class="buAyAdi" style="font-size:12px; font-weight:400; color:var(--muted);"></span></h2>
+                <div id="buAyVerilen"></div>
+            </div>
+        </div>
+
+        <div class="agenda-grid">
+            <div class="agenda-box">
                 <h2 style="color:var(--success); justify-content:space-between; display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
                     <span><i class="fa-solid fa-ranking-star"></i> En Çok Çek Aldıklarımız</span>
                     <select id="topDonemGiris" onchange="renderTopListeler()" style="padding:5px 9px; border:1px solid var(--border); border-radius:7px; font-size:11.5px; font-weight:600; color:var(--secondary); background:#fff; font-family:inherit; max-width:170px;"></select>
@@ -374,17 +450,6 @@
         </div>
 
         <div class="list-box">
-            <div class="list-header"><h2><i class="fa-solid fa-wallet" style="color:var(--success);"></i> Mevcut Çek Varlıkları <span style="font-size:12px; font-weight:400; color:var(--muted);">(Kasa ve Tahsil)</span></h2><input type="text" id="searchVarliklar" class="search-input" onkeyup="filterTable('searchVarliklar', 'tableVarliklar')" placeholder="🔍 Çek no, cari, banka ara..."></div>
-            <div class="tablo-sarmal">
-            <table class="cek-table" id="tableVarliklar">
-                <thead><tr><th>Çek No</th><th>Cari / İlgili Kişi</th><th>Banka</th><th>Giriş Tarihi</th><th>Vade Tarihi</th><th>Kalan Gün</th><th style="text-align: right;">Tutar</th><th style="text-align: right;">Durum</th><th style="text-align: right;">İşlem</th></tr></thead>
-                <tbody id="tbodyVarliklar"></tbody>
-                <tfoot><tr><th colspan="6" style="text-align:right;">Toplam:</th><th id="totalVarliklar" style="text-align: right; color:var(--success);">₺0.00</th><th colspan="2"></th></tr></tfoot>
-            </table>
-            </div>
-        </div>
-
-        <div class="list-box">
             <div class="list-header"><h2><i class="fa-solid fa-file-invoice-dollar" style="color:var(--danger);"></i> Düzenlenen Çekler <span style="font-size:12px; font-weight:400; color:var(--muted);">(Kendi Kestiğimiz — Yükümlülükler)</span></h2><input type="text" id="searchDuzenlenen" class="search-input" onkeyup="filterTable('searchDuzenlenen', 'tableDuzenlenen')" placeholder="🔍 Ara..."></div>
             <div class="tablo-sarmal">
             <table class="cek-table" id="tableDuzenlenen">
@@ -396,70 +461,89 @@
         </div>
 
         <div class="list-box">
-            <div class="list-header"><h2><i class="fa-solid fa-circle-check" style="color:var(--muted);"></i> Aylık Gerçekleşen Çek Raporu <span style="font-size:12px; font-weight:400; color:var(--muted);">(Ödenen / Tahsil Edilenler)</span></h2></div>
-            <div id="aylikRaporGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px;"></div>
+            <div class="list-header"><h2><i class="fa-solid fa-circle-check" style="color:var(--success);"></i> Aylık Gerçekleşen Çekler <span style="font-size:12px; font-weight:400; color:var(--muted);">(vade ayına göre, aya tıklayınca açılır)</span></h2></div>
+            <div id="aylikRaporListe"></div>
+        </div>
+      </div>
 
-            <h3 style="margin:24px 0 12px 0; font-size:14px; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:10px; font-weight:700;">Tamamlanan Çekler Geçmişi</h3>
-            <div class="tablo-sarmal">
-                <table class="cek-table" id="tableOdendi">
-                    <thead><tr><th>Çek No</th><th>Cari / İlgili Kişi</th><th>İşlem Türü</th><th>Vade Tarihi</th><th style="text-align: right;">Tutar</th><th style="text-align: right;">Durum</th><th style="text-align: right;">İşlem</th></tr></thead>
-                    <tbody id="tbodyOdendi"></tbody>
-                </table>
+      <!-- ================= RAPORLAR ================= -->
+      <div id="v-rapor" class="hidden">
+        <div class="header">
+            <div><h1>Raporlar</h1><div class="alt">Çek numarasına tıklayınca çekin bilgileri açılır</div></div>
+            <button class="btn btn-outline" onclick="gorunumAc('ana')"><i class="fa-solid fa-arrow-left"></i> Ana Sayfa</button>
+        </div>
+        <div class="list-box">
+            <div class="rapor-sekme">
+                <button class="rapor-tab aktif" data-sekme="ozet" onclick="raporSekmeAc('ozet')">Aylık Özet</button>
+                <button class="rapor-tab" data-sekme="varlik" onclick="raporSekmeAc('varlik')">Elimizdeki Çekler</button>
+                <button class="rapor-tab" data-sekme="biten" onclick="raporSekmeAc('biten')">Tamamlanan Çekler</button>
+            </div>
+
+            <div id="rapor-ozet">
+                <p class="rapor-aciklama">Her ay ne kadar çek aldık, ne kadarını carilere ve bankaya verdik. Aya tıklayınca o ayın çekleri açılır.</p>
+                <div class="rapor-arac">
+                    <label for="ozetNeyeGore" style="font-size:13px; font-weight:600;">Aylar neye göre?</label>
+                    <select id="ozetNeyeGore" onchange="ozetAcikAy = null; renderOzetRapor()">
+                        <option value="islem">Çeki aldığımız / verdiğimiz tarihe göre</option>
+                        <option value="vade">Çekin vadesine göre</option>
+                    </select>
+                </div>
+                <div class="tablo-sarmal"><table class="cek-table">
+                    <thead><tr><th>Ay</th><th style="text-align:right;">Aldığımız</th><th style="text-align:right;">Carilere Verdiğimiz</th><th style="text-align:right;">Bankaya Verdiğimiz</th></tr></thead>
+                    <tbody id="tbodyOzet"></tbody><tfoot id="tfootOzet"></tfoot>
+                </table></div>
+            </div>
+
+            <div id="rapor-varlik" class="hidden">
+                <p class="rapor-aciklama">Şu an kasada duran ve bankaya tahsile verdiğimiz çekler, vadesi en yakın olan üstte.</p>
+                <div class="rapor-arac">
+                    <select id="varlikDurum" onchange="renderVarlikRapor()"><option value="ALL">Kasada ve tahsilde</option><option value="Kasada">Sadece kasada</option><option value="Tahsilde">Sadece tahsilde</option></select>
+                    <input type="text" id="varlikArama" class="search-input" oninput="renderVarlikRapor()" placeholder="Çek no, cari, banka ara">
+                    <button class="btn btn-outline" style="margin-left:auto;" onclick="raporPdf('varlik')"><i class="fa-solid fa-file-pdf"></i> PDF Çıktısı</button>
+                </div>
+                <div class="tablo-sarmal"><table class="cek-table">
+                    <thead><tr><th>Çek No</th><th>Kimden Aldık</th><th>Banka</th><th>Giriş Tarihi</th><th>Vade</th><th>Kalan Gün</th><th style="text-align:right;">Tutar</th><th>Durum</th><th style="text-align:right;">İşlem</th></tr></thead>
+                    <tbody id="tbodyVarliklar"></tbody><tfoot id="tfootVarliklar"></tfoot>
+                </table></div>
+            </div>
+
+            <div id="rapor-biten" class="hidden">
+                <p class="rapor-aciklama">Tahsil ettiğimiz, ödediğimiz ve iade edilen çekler, vadesi en yeni olan üstte.</p>
+                <div class="rapor-arac">
+                    <select id="bitenTur" onchange="renderBitenRapor()"><option value="ALL">Hepsi</option><option value="tahsil">Tahsil edilenler</option><option value="odeme">Ödenenler</option><option value="iade">İade edilenler</option></select>
+                    <select id="bitenAy" onchange="renderBitenRapor()"></select>
+                    <input type="text" id="bitenArama" class="search-input" oninput="renderBitenRapor()" placeholder="Çek no, cari, banka ara">
+                    <button class="btn btn-outline" style="margin-left:auto;" onclick="raporPdf('biten')"><i class="fa-solid fa-file-pdf"></i> PDF Çıktısı</button>
+                </div>
+                <div class="tablo-sarmal"><table class="cek-table">
+                    <thead><tr><th>Çek No</th><th>Cari</th><th>Sonuç</th><th>Banka</th><th>Vade</th><th style="text-align:right;">Tutar</th><th style="text-align:right;">İşlem</th></tr></thead>
+                    <tbody id="tbodyOdendi"></tbody><tfoot id="tfootOdendi"></tfoot>
+                </table></div>
             </div>
         </div>
-
+      </div>
     </div>
 </div>
 
 <!-- ÇEK MODALLARI -->
 <div id="modalKullaniciYonetim" class="modal-overlay"><div class="cek-modal modal-xl"><h2 style="color: var(--primary);">⚙️ Sistem Kullanıcıları Yönetimi</h2><div style="background:#fcf3cf; border:1px solid #f1c40f; padding:12px; border-radius:8px; font-size:13px; margin-bottom:15px;"><strong>ℹ️ Bilgi:</strong> Yeni kullanıcı eklemek için önce Supabase panelinden (Authentication → Users) kullanıcı oluşturmalısınız. Buradan sadece isim ve yetki bilgisi yönetilir.</div><div style="display: flex; gap: 10px; margin-bottom: 15px; background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid var(--border);"><div style="flex: 1;"><label style="font-size:11px; font-weight:bold;">Kullanıcı Adı</label><input type="text" id="yeniKullaniciAdi" class="form-control" placeholder="Örn: Mehmet"></div><div style="flex: 1.5;"><label style="font-size:11px; font-weight:bold;">Ad Soyad</label><input type="text" id="yeniKullaniciAdSoyad" class="form-control" placeholder="Mehmet Polat"></div><div style="flex: 1;"><label style="font-size:11px; font-weight:bold;">Şifre</label><input type="password" id="yeniKullaniciSifre" class="form-control" placeholder="****"></div><div style="flex: 1;"><label style="font-size:11px; font-weight:bold;">Finans Yetkisi</label><select id="yeniKullaniciYetki" class="form-control"><option value="true">Açık (Görsün)</option><option value="false">Kapalı (Görmesin)</option></select></div><div style="display: flex; align-items: flex-end;"><button class="btn btn-success" onclick="dbYeniKullaniciEkle()" style="padding: 10px 15px;">+ Kullanıcı Ekle</button></div></div><div style="overflow-x:auto;"><table class="cek-table"><thead><tr><th>Giriş Adı</th><th>Ad Soyad</th><th>Şifre</th><th>Finans Yetkisi</th><th style="text-align:right;">İşlem</th></tr></thead><tbody id="tbodyKullanicilar"></tbody></table></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalKullaniciYonetim')">Kapat</button></div></div></div>
 <div id="modalMetricDetay" class="modal-overlay"><div class="cek-modal modal-large"><h2 id="metricDetayBaslik">Detay</h2><table class="cek-table"><thead><tr><th>Çek No</th><th>Cari</th><th>Banka</th><th>Vade</th><th style="text-align:right;">Tutar</th><th>Durum</th><th style="text-align:right;">İşlem</th></tr></thead><tbody id="tbodyMetricDetay"></tbody></table><div class="modal-actions"><button class="btn btn-primary" onclick="metricPdfAl()"><i class="fa-solid fa-file-pdf"></i> PDF Çıktısı</button><button class="btn btn-outline" onclick="closeModal('modalMetricDetay')">Kapat</button></div></div></div>
-<div id="modalIstatistik" class="modal-overlay"><div class="cek-modal modal-xl"><h2><i class="fa-solid fa-chart-column" style="color:var(--accent);"></i> Raporlar</h2>
-
-<div class="rapor-sekme">
-    <button class="rapor-tab aktif" id="tabHareket" onclick="raporSekmeAc('hareket')">📥 Giriş / Çıkış Hareketleri</button>
-    <button class="rapor-tab" id="tabVade" onclick="raporSekmeAc('vade')">📅 Vade Bazlı Dağılım</button>
-</div>
-
-<!-- SEKME 1: GİRİŞ/ÇIKIŞ HAREKET RAPORU -->
-<div id="raporHareket">
-    <p style="font-size:12.5px; color:var(--muted); margin:0 0 14px 0;">Çeklerin sisteme <strong>giriş</strong> ve <strong>çıkış</strong> yapıldığı aya göre dağılımı. Çek ister bankaya tahsile verilsin, ister cariye ciro edilsin — hepsi çıkış olarak burada görünür.</p>
-    <div style="overflow-x:auto;">
-        <table class="cek-table">
-            <thead><tr><th>Dönem</th><th style="text-align:right;">Giren Çekler</th><th style="text-align:right;">Çıkan Çekler</th><th style="text-align:right;">Net Fark</th></tr></thead>
-            <tbody id="tbodyHareketRapor"></tbody>
-            <tfoot id="tfootHareketRapor"></tfoot>
-        </table>
-    </div>
-    <div style="margin-top:16px; padding:14px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; font-size:12px; color:var(--muted);">
-        <strong>Giren Çekler:</strong> Carilerden alınıp kasaya girenler &nbsp;·&nbsp;
-        <strong>Çıkan Çekler:</strong> Bankaya tahsile verilenler + cariye ciro edilenler + kendi kestiğimiz çekler
-    </div>
-</div>
-
-<!-- SEKME 2: MEVCUT VADE İSTATİSTİĞİ -->
-<div id="raporVade" class="hidden">
-    <p style="font-size:12.5px; color:var(--muted); margin:0 0 14px 0;">Çeklerin <strong>vade tarihine</strong> göre aylık dağılımı.</p>
-    <div style="overflow-x:auto;">
-        <table class="cek-table">
-            <thead><tr><th>Dönem</th><th style="text-align:right;">Alınan Çek</th><th style="text-align:right;">Tedarikçiye Verilen</th><th style="text-align:right;">Bankaya Verilen</th></tr></thead>
-            <tbody id="tbodyIstatistik"></tbody>
-            <tfoot id="tfootIstatistik"></tfoot>
-        </table>
-    </div>
-</div>
-
-<div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalIstatistik')">Kapat</button></div></div></div>
-<div id="modalCariYonetim" class="modal-overlay"><div class="cek-modal modal-xl modal-resize" style="width:1180px;"><h2><i class="fa-solid fa-users" style="color:var(--accent);"></i> Cari Yönetimi</h2><div style="display:flex; gap:10px; margin-bottom:10px;"><input type="text" id="yeniCariInput" class="form-control" placeholder="Firma Ünvanı"><button class="btn btn-success" onclick="dbYeniCariEkle()"><i class="fa-solid fa-plus"></i> Kaydet</button></div><div class="cari-layout"><div class="cari-list" id="cariListContainer"></div><div class="cari-details"><div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;"><h3 id="seciliCariBaslik" style="margin:0; font-size:16px; font-weight:700;">Soldan bir cari seçiniz</h3><button class="btn btn-outline hidden" id="btnEkstrePdf" onclick="cariEkstrePdf()"><i class="fa-solid fa-file-pdf"></i> Ekstre PDF İndir</button></div><div id="cariOzetKutu"></div><div class="tablo-sarmal hidden" id="cariTabloSarmal"><table class="cek-table" id="cariHareketTablosu" style="min-width:1060px;"><thead><tr><th>Çek No</th><th>Tür</th><th>Giriş Tarihi</th><th style="text-align:center;">Vade Günü</th><th>Çıkış Tarihi</th><th style="text-align:center;">Çıkıştan Vade</th><th>Vade Tarihi</th><th style="text-align:center;">Kalan Gün</th><th style="text-align:right;">Tutar</th><th>Durum</th><th style="text-align:right;">İşlem</th></tr></thead><tbody id="cariHareketGövde"></tbody></table></div></div></div><div class="resize-ipucu">↘ Pencereyi büyütmek için sağ alt köşeden çekebilirsiniz</div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalCariYonetim')">Kapat</button></div></div></div>
+<div id="modalCariYonetim" class="modal-overlay"><div class="cek-modal modal-xl modal-resize" style="width:1180px;"><h2><i class="fa-solid fa-users" style="color:var(--accent);"></i> Cari Yönetimi</h2><div style="display:flex; gap:10px; margin-bottom:10px;"><input type="text" id="yeniCariInput" class="form-control" placeholder="Firma Ünvanı"><button class="btn btn-success" onclick="dbYeniCariEkle()"><i class="fa-solid fa-plus"></i> Kaydet</button></div><div class="cari-layout"><div style="flex:0 0 210px; display:flex; flex-direction:column; gap:8px; min-height:0;"><input type="text" id="cariArama" class="search-input" style="width:100%;" placeholder="🔍 Cari ara" oninput="cariListeFiltrele()"><div class="cari-list" id="cariListContainer" style="flex:1 1 auto; min-height:0;"></div></div><div class="cari-details"><div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;"><h3 id="seciliCariBaslik" style="margin:0; font-size:16px; font-weight:700;">Soldan bir cari seçiniz</h3><button class="btn btn-outline hidden" id="btnEkstrePdf" onclick="cariEkstrePdf()"><i class="fa-solid fa-file-pdf"></i> Ekstre PDF İndir</button></div><div id="cariOzetKutu"></div><div class="tablo-sarmal hidden" id="cariTabloSarmal"><table class="cek-table" id="cariHareketTablosu" style="min-width:1060px;"><thead><tr><th>Çek No</th><th>Tür</th><th>Giriş Tarihi</th><th style="text-align:center;">Vade Günü</th><th>Çıkış Tarihi</th><th style="text-align:center;">Çıkıştan Vade</th><th>Vade Tarihi</th><th style="text-align:center;">Kalan Gün</th><th style="text-align:right;">Tutar</th><th>Durum</th><th style="text-align:right;">İşlem</th></tr></thead><tbody id="cariHareketGövde"></tbody></table></div></div></div><div class="resize-ipucu">↘ Pencereyi büyütmek için sağ alt köşeden çekebilirsiniz</div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalCariYonetim')">Kapat</button></div></div></div>
 
 <div id="modalCekGiris" class="modal-overlay"><div class="cek-modal"><h2><i class="fa-solid fa-arrow-down-to-bracket" style="color:var(--success);"></i> Çek Girişi</h2><div class="form-group"><label>Cari</label><select class="form-control" id="girisCariSecim"></select></div><div class="form-group"><label>Banka</label><select class="form-control" id="girisBankaSecim"><optgroup label="Kamu Bankaları"><option value="T.C. Ziraat Bankası">T.C. Ziraat Bankası</option><option value="Türkiye Halk Bankası">Türkiye Halk Bankası</option><option value="Türkiye Vakıflar Bankası">Türkiye Vakıflar Bankası</option></optgroup><optgroup label="Özel Bankalar"><option value="Türkiye İş Bankası">Türkiye İş Bankası</option><option value="Garanti BBVA">Garanti BBVA</option><option value="Akbank">Akbank</option><option value="Yapı Kredi">Yapı Kredi</option><option value="QNB Finansbank">QNB Finansbank</option><option value="DenizBank">DenizBank</option><option value="Türk Ekonomi Bankası (TEB)">Türk Ekonomi Bankası (TEB)</option><option value="İNG Bank">İNG Bank</option><option value="Şekerbank">Şekerbank</option><option value="Anadolubank">Anadolubank</option><option value="Odea Bank">Odea Bank</option><option value="Fibabanka">Fibabanka</option><option value="Burgan Bank">Burgan Bank</option><option value="Alternatif Bank">Alternatif Bank</option><option value="ICBC Turkey Bank">ICBC Turkey Bank</option><option value="HSBC Bank">HSBC Bank</option></optgroup><optgroup label="Katılım Bankaları"><option value="Kuveyt Türk Katılım Bankası">Kuveyt Türk Katılım Bankası</option><option value="Albaraka Türk Katılım Bankası">Albaraka Türk Katılım Bankası</option><option value="Türkiye Finans Katılım Bankası">Türkiye Finans Katılım Bankası</option><option value="Vakıf Katılım Bankası">Vakıf Katılım Bankası</option><option value="Ziraat Katılım Bankası">Ziraat Katılım Bankası</option><option value="Emlak Katılım Bankası">Emlak Katılım Bankası</option><option value="T.O.M. Katılım Bankası">T.O.M. Katılım Bankası</option><option value="Hayat Finans Katılım Bankası">Hayat Finans Katılım Bankası</option></optgroup></select></div><div class="form-group"><label>Çek No</label><input type="text" class="form-control" id="girisCekNo"></div><div class="form-group"><label>Tutar</label><input type="text" class="form-control" id="girisTutar" inputmode="decimal" placeholder="0,00" oninput="tutarBicimle(this)"></div><div class="form-group"><label>Vade</label><input type="date" class="form-control" id="girisVade"></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalCekGiris')">İptal</button><button class="btn btn-success" onclick="dbCekGirisKaydet()">Kaydet</button></div></div></div>
 <div id="modalTaslakCikis" class="modal-overlay"><div class="cek-modal modal-large"><h2><i class="fa-solid fa-file-circle-check" style="color:var(--accent);"></i> Taslak Çıkış <span style="font-weight:400; font-size:12px; color:var(--muted);">(onay için — birden çok çek eklenebilir)</span></h2>
 
 <div style="background:var(--accent-soft); border:1px solid #bfdbfe; border-radius:9px; padding:11px 13px; margin-bottom:16px; font-size:12px; color:#1e40af; line-height:1.6;">
-    <i class="fa-solid fa-circle-info"></i> Bu bir <strong>önizleme belgesidir</strong> — PDF oluşturulur, sistemde <strong>hiçbir şey değişmez</strong>. Tedarikçiden onay aldıktan sonra normal "Çek Çıkışı" işlemini yapmanız gerekir.
+    <i class="fa-solid fa-circle-info"></i> Bu bir <strong>önizleme belgesidir</strong> — PDF oluşturulur, kasadaki çeklerde <strong>hiçbir şey değişmez</strong>. Taslağı kaydedip sonra devam edebilirsiniz. Tedarikçiden onay aldıktan sonra normal "Çek Çıkışı" işlemini yapmanız gerekir.
 </div>
 
-<div class="form-group"><label>Gönderilecek Cari / Tedarikçi</label><select class="form-control" id="taslakCariSecim"></select></div>
+<div style="margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;"><strong style="font-size:13px;">Kayıtlı Taslaklar</strong><button class="btn btn-outline" onclick="taslakYeni()"><i class="fa-solid fa-plus"></i> Yeni Taslak</button></div>
+    <div id="taslakKayitListe" style="max-height:190px; overflow-y:auto;"></div>
+</div>
+<div id="taslakDurumYazi" style="font-size:13px; font-weight:700; border-top:1px solid var(--border); padding-top:14px; margin-bottom:12px;"></div>
+
+<div class="form-group"><label>Gönderilecek Cari / Tedarikçi</label><select class="form-control" id="taslakCariSecim" onchange="taslakDegisti = true"></select></div>
 
 <div style="display:flex; gap:10px; align-items:flex-end; margin-bottom:16px; background:#f8f9fa; padding:14px; border-radius:9px; flex-wrap:wrap;">
     <div style="flex:1.3; min-width:160px;">
@@ -501,11 +585,12 @@
     <div><strong>Çek Sayısı:</strong> <span id="taslakCekSayisi" style="font-weight:700; font-size:16px;">0</span></div>
 </div>
 
-<div class="form-group" style="margin-top:16px;"><label>Not <span style="font-weight:400; color:var(--muted); font-size:11.5px;">(isteğe bağlı, PDF'de görünür)</span></label><textarea class="form-control" id="taslakNot" rows="2" placeholder="Örn: Onayınızı rica ederiz."></textarea></div>
+<div class="form-group" style="margin-top:16px;"><label>Not <span style="font-weight:400; color:var(--muted); font-size:11.5px;">(isteğe bağlı, PDF'de görünür)</span></label><textarea class="form-control" id="taslakNot" rows="2" oninput="taslakDegisti = true" placeholder="Örn: Onayınızı rica ederiz."></textarea></div>
 
 <div class="modal-actions">
     <button class="btn btn-outline" onclick="taslakListesiTemizle()">Listeyi Temizle</button>
-    <button class="btn btn-outline" onclick="closeModal('modalTaslakCikis')">İptal</button>
+    <button class="btn btn-outline" onclick="taslakKapat()">Kapat</button>
+    <button class="btn btn-success" id="btnTaslakKaydet" onclick="taslakKaydet()"><i class="fa-solid fa-floppy-disk"></i> Taslağı Kaydet</button>
     <button class="btn btn-primary" id="btnTaslakPdf" onclick="taslakPdfOlustur()"><i class="fa-solid fa-file-pdf"></i> Taslak PDF Oluştur</button>
 </div>
 </div></div>
@@ -574,6 +659,8 @@
 </div>
 <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalCikisListesi')">Kapat</button></div></div></div></div>
 <div id="modalVadeHesapla" class="modal-overlay"><div class="cek-modal modal-large"><h2><i class="fa-solid fa-clock" style="color:var(--accent);"></i> Vade Hesapla</h2><div style="display:flex; gap:10px; margin-bottom:20px; background:#f8f9fa; padding:15px; border-radius:8px;"><div style="flex:1;"><label>Tutar (TL)</label><input type="text" id="hesaplaTutar" class="form-control" inputmode="decimal" placeholder="0,00" oninput="tutarBicimle(this)"></div><div style="flex:1;"><label>Vade</label><input type="date" id="hesaplaVade" class="form-control"></div><div style="display:flex; align-items:flex-end;"><button class="btn btn-primary" onclick="geciciCekEkle()">+ Ekle</button></div></div><table class="cek-table"><thead><tr><th>Sıra</th><th style="text-align:right;">Tutar</th><th style="text-align:right;">Vade Tarihi</th><th style="text-align:right;">Kalan Gün</th></tr></thead><tbody id="vadeTablosu"></tbody></table><div style="margin-top:20px; padding:15px; background:#eafaf1; border-radius:8px; border:1px solid var(--success);"><p><strong>Toplam Tutar:</strong> <span id="toplamTutarMetni">0 TL</span></p><p><strong>Ortalama Vade:</strong> <span id="ortalamaVadeMetni" style="color:var(--danger); font-weight:bold; font-size:18px;">0 Gün</span></p></div><div class="modal-actions"><button class="btn btn-outline" onclick="geciciCekleriTemizle()">Temizle</button><button class="btn btn-outline" onclick="closeModal('modalVadeHesapla')">Kapat</button></div></div></div>
+
+<div id="modalCekBilgi" class="modal-overlay" onclick="if (event.target === this) closeModal('modalCekBilgi')"><div class="cek-modal" style="width:540px;"><h2 id="cekBilgiBaslik"></h2><div id="cekBilgiIcerik"></div><div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('modalCekBilgi')">Kapat</button></div></div></div>
 
 <div id="islemMenu" class="islem-menu"></div>
 
@@ -850,6 +937,7 @@ async function oturumAl() {
         const { data: cariData } = await db.from('cariler').select('*').order('unvan', { ascending: true }); g_cariler = cariData || []; 
         const { data: cekData } = await db.from('cekler').select('*').order('vade_tarihi', { ascending: true }); g_cekler = cekData || []; 
         renderCariler(); renderDropdowns(); renderTablolarVeMetrikler();
+        const { data: taslakData } = await db.from('cek_taslaklar').select('*').order('guncelleme_tarihi', { ascending: false }); if (taslakData) g_taslaklar = taslakData;
     }
 
     function openModal(id) { document.getElementById(id).style.display = 'flex'; }
@@ -1016,7 +1104,7 @@ async function oturumAl() {
                     : (gun <= 7 ? `<span style="color:var(--danger); font-weight:600;">${gun} gün</span>`
                                 : `<span style="color:var(--muted);">${gun} gün</span>`);
                 html += `<tr>
-                    <td>${c.cek_no}</td>
+                    <td>${cekNoYaz(c)}</td>
                     <td>${c.cari_unvan}</td>
                     <td>${banka}</td>
                     <td><strong>${formatDate(c.vade_tarihi)}</strong><div style="font-size:10.5px;">${gunHtml}</div></td>
@@ -1095,7 +1183,7 @@ async function oturumAl() {
     document.addEventListener('click', islemMenuKapat);
     window.addEventListener('resize', islemMenuKapat);
     window.addEventListener('scroll', islemMenuKapat, true);
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') islemMenuKapat(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') { islemMenuKapat(); closeModal('modalCekBilgi'); } });
 
     // Tablolarda kullanılacak tek buton
     function islemButonu(id) {
@@ -1143,17 +1231,170 @@ async function oturumAl() {
     }
 
     // ================= RAPORLAR =================
-    function raporSekmeAc(ad) {
-        document.getElementById('raporHareket').classList.toggle('hidden', ad !== 'hareket');
-        document.getElementById('raporVade').classList.toggle('hidden', ad !== 'vade');
-        document.getElementById('tabHareket').classList.toggle('aktif', ad === 'hareket');
-        document.getElementById('tabVade').classList.toggle('aktif', ad === 'vade');
+    function gorunumAc(ad) {
+        document.getElementById('v-ana').classList.toggle('hidden', ad !== 'ana');
+        document.getElementById('v-rapor').classList.toggle('hidden', ad !== 'rapor');
+        document.getElementById('mnAna').classList.toggle('aktif', ad === 'ana');
+        document.getElementById('mnRapor').classList.toggle('aktif', ad === 'rapor');
+        window.scrollTo(0, 0);
     }
 
-    function renderRaporlar() {
-        renderHareketRaporu();
-        renderIstatistikler();
-        raporSekmeAc('hareket');
+    function raporSekmeAc(ad) {
+        ['ozet', 'varlik', 'biten'].forEach(x => document.getElementById('rapor-' + x).classList.toggle('hidden', x !== ad));
+        document.querySelectorAll('.rapor-tab').forEach(b => b.classList.toggle('aktif', b.dataset.sekme === ad));
+    }
+
+    function renderRaporlar() { renderOzetRapor(); renderVarlikRapor(); renderBitenRapor(); }
+
+    function esc(m) { return String(m ?? '').replace(/[&<>"']/g, h => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[h])); }
+    function cekNoYaz(c) { return `<button type="button" class="cek-no" onclick="event.stopPropagation(); cekBilgiAc('${c.id}')">${esc(c.cek_no)}</button>`; }
+    function toplamTutar(liste) { return liste.reduce((t, c) => t + (Number(c.tutar) || 0), 0); }
+    function vadeSirala(liste, yeniUstte) { return liste.slice().sort((a, b) => (yeniUstte ? -1 : 1) * String(a.vade_tarihi).localeCompare(String(b.vade_tarihi))); }
+    function ayAnahtari(t) { return t ? String(t).slice(0, 7) : ''; }
+    function ayEtiketi(k) { if (!k) return 'Tarihi kayıtlı olmayanlar'; const [y, m] = k.split('-'); return `${monthNames[parseInt(m) - 1]} ${y}`; }
+
+    // Çek kime verildi? Hâlâ kasadaysa veya iade edildiyse null döner.
+    function kimeVerildi(c) {
+        if (c.durum === 'İade Edildi') return null;
+        if (c.islem_turu !== 'Alınan Çek') {
+            const tarih = c.cikis_tarihi || c.giris_tarihi || null;
+            return c.banka_bilgisi ? { tip: 'banka', ad: c.banka_bilgisi, tarih } : { tip: 'cari', ad: c.cari_unvan, tarih };
+        }
+        if (c.durum === 'Kasada') return null;
+        if (c.durum === 'Ödendi' && !c.banka_bilgisi) return null;
+        // Ödendi işaretlenince güncelleme tarihi değişir; o tarih çıkış tarihi sayılmaz
+        const tarih = c.cikis_tarihi || (c.durum !== 'Ödendi' && c.guncelleme_tarihi ? String(c.guncelleme_tarihi).split('T')[0] : null);
+        const cari = c.durum === 'Ciro Edildi' || (c.durum === 'Ödendi' && g_cariler.some(x => x.unvan === c.banka_bilgisi));
+        return { tip: cari ? 'cari' : 'banka', ad: c.banka_bilgisi || 'Kayıtlı değil', tarih };
+    }
+
+    // ----- Ana sayfa: bu ay aldıklarımız / verdiklerimiz (cari cari) -----
+    function renderBuAy() {
+        const buAy = bugunTarih().slice(0, 7);
+        document.querySelectorAll('.buAyAdi').forEach(e => e.innerText = '(' + ayEtiketi(buAy) + ')');
+        const alinan = {}, verilen = {};
+        g_cekler.forEach(c => {
+            if (c.islem_turu === 'Alınan Çek' && c.durum !== 'İade Edildi' && ayAnahtari(girisTarihi(c)) === buAy) (alinan[c.cari_unvan] ??= []).push(c);
+            const v = kimeVerildi(c);
+            if (v && v.tip === 'cari' && ayAnahtari(v.tarih) === buAy) (verilen[v.ad] ??= []).push(c);
+        });
+        const yaz = (veri, id, renk, bosMesaj) => {
+            const adlar = Object.keys(veri).sort((a, b) => toplamTutar(veri[b]) - toplamTutar(veri[a]));
+            const el = document.getElementById(id);
+            if (!adlar.length) { el.innerHTML = `<div class="empty-message">${bosMesaj}</div>`; return; }
+            const hepsi = adlar.flatMap(a => veri[a]);
+            el.innerHTML = `<div class="ay-liste">` + adlar.map(ad => `<div class="ay-firma">
+                    <div class="ay-firma-ust"><span class="ad" data-cari="${esc(ad)}" onclick="cariEkstresiAc(this.dataset.cari)">${esc(ad)}</span><span style="color:${renk}; white-space:nowrap;">${formatMoney(toplamTutar(veri[ad]))}</span></div>
+                    ${vadeSirala(veri[ad]).map(c => `<div class="ay-cek"><span>${cekNoYaz(c)}</span><span>Vade ${formatDate(c.vade_tarihi)}</span><span class="t">${formatMoney(c.tutar)}</span></div>`).join('')}
+                </div>`).join('') + `</div>
+                <div class="ay-toplam" style="border-top:2px solid ${renk};"><span>TOPLAM · ${adlar.length} cari, ${hepsi.length} çek</span><strong style="color:${renk};">${formatMoney(toplamTutar(hepsi))}</strong></div>`;
+        };
+        yaz(alinan, 'buAyAlinan', 'var(--success)', 'Bu ay henüz çek alınmadı.');
+        yaz(verilen, 'buAyVerilen', 'var(--danger)', 'Bu ay henüz cariye çek verilmedi.');
+    }
+
+    // ----- Rapor 1: aylık özet -----
+    let ozetAcikAy = null;
+    function ozetAyTikla(k) { ozetAcikAy = (ozetAcikAy === k) ? null : k; renderOzetRapor(); }
+
+    function renderOzetRapor() {
+        const vadeyeGore = document.getElementById('ozetNeyeGore').value === 'vade';
+        const aylar = {}, genel = { alinan: [], cari: [], banka: [] };
+        const ekle = (tarih, tip, c, ad) => {
+            const k = ayAnahtari(vadeyeGore ? c.vade_tarihi : tarih);
+            (aylar[k] ??= { alinan: [], cari: [], banka: [] })[tip].push({ c, ad, tutar: c.tutar });
+            genel[tip].push(c);
+        };
+        g_cekler.forEach(c => {
+            if (c.islem_turu === 'Alınan Çek' && c.durum !== 'İade Edildi') ekle(girisTarihi(c), 'alinan', c, c.cari_unvan);
+            const v = kimeVerildi(c);
+            if (v) ekle(v.tarih, v.tip, c, v.ad);
+        });
+        const renk = { alinan: 'var(--success)', cari: 'var(--danger)', banka: 'var(--accent)' };
+        const hucre = (l, r, et = 'td') => `<${et} style="text-align:right;"><strong style="color:${l.length ? r : 'var(--faint)'}; font-size:14px;">${l.length ? formatMoney(toplamTutar(l)) : '—'}</strong>${l.length ? `<br><span style="font-size:11px; font-weight:400; color:var(--muted);">${l.length} çek</span>` : ''}</${et}>`;
+        const detay = (baslik, l, r) => `<div><h4 style="color:${r};">${baslik}</h4>${l.length ? l.sort((a, b) => String(a.ad).localeCompare(String(b.ad), 'tr')).map(x => `<div class="ay-cek"><span>${cekNoYaz(x.c)}</span><span>${esc(x.ad)}</span><span class="t">${formatMoney(x.tutar)}</span></div>`).join('') : '<div style="font-size:12px; color:var(--faint);">Çek yok</div>'}</div>`;
+
+        const sirali = Object.keys(aylar).sort().reverse();
+        document.getElementById('tbodyOzet').innerHTML = sirali.map(k => {
+            const a = aylar[k], acik = ozetAcikAy === k;
+            return `<tr class="rapor-satir" onclick="ozetAyTikla('${k}')"><td style="font-weight:700;"><i class="fa-solid fa-chevron-${acik ? 'down' : 'right'} ok"></i>${ayEtiketi(k)}</td>${hucre(a.alinan, renk.alinan)}${hucre(a.cari, renk.cari)}${hucre(a.banka, renk.banka)}</tr>` +
+                (acik ? `<tr class="rapor-detay"><td colspan="4"><div class="uclu">${detay('Aldığımız', a.alinan, renk.alinan)}${detay('Carilere verdiğimiz', a.cari, renk.cari)}${detay('Bankaya verdiğimiz', a.banka, renk.banka)}</div></td></tr>` : '');
+        }).join('') || '<tr><td colspan="4" class="empty-message">Henüz kayıt yok.</td></tr>';
+        document.getElementById('tfootOzet').innerHTML = sirali.length ? `<tr><th>GENEL TOPLAM</th>${hucre(genel.alinan, renk.alinan, 'th')}${hucre(genel.cari, renk.cari, 'th')}${hucre(genel.banka, renk.banka, 'th')}</tr>` : '';
+    }
+
+    // ----- Rapor 2: elimizdeki çekler -----
+    function raporAra(c, ara) { return !ara || sade(`${c.cek_no} ${c.cari_unvan} ${c.banka_adi || ''} ${c.banka_bilgisi || ''}`).includes(ara); }
+
+    let raporVeri = { varlik: [], biten: [] };
+    function renderVarlikRapor() {
+        const durum = document.getElementById('varlikDurum').value, ara = sade(document.getElementById('varlikArama').value.trim());
+        const l = vadeSirala(g_cekler.filter(c => (durum === 'ALL' ? (c.durum === 'Kasada' || c.durum === 'Tahsilde') : c.durum === durum) && raporAra(c, ara)));
+        raporVeri.varlik = l;
+        document.getElementById('tbodyVarliklar').innerHTML = l.map(c => {
+            const g = calcDays(c.vade_tarihi);
+            return `<tr ${g <= 3 ? 'class="row-warning"' : ''}><td>${cekNoYaz(c)}</td><td>${esc(c.cari_unvan)}</td><td>${esc(c.banka_adi || '-')}</td><td>${girisTarihiYaz(c)}</td><td><strong>${formatDate(c.vade_tarihi)}</strong></td><td style="font-weight:700; color:${g <= 3 ? 'var(--danger)' : 'var(--success)'};">${g < 0 ? 'Gecikti' : g + ' gün'}</td><td style="text-align:right; font-weight:700;">${formatMoney(c.tutar)}</td><td>${c.durum === 'Kasada' ? '<span class="badge badge-kasa">Kasada</span>' : `<span class="badge badge-tahsil">Tahsilde</span><div style="font-size:11px; color:var(--muted);">${esc(c.banka_bilgisi || '')}</div>`}</td><td style="text-align:right;">${islemButonu(c.id)}</td></tr>`;
+        }).join('') || '<tr><td colspan="9" class="empty-message">Bu seçime uyan çek yok.</td></tr>';
+        document.getElementById('tfootVarliklar').innerHTML = `<tr><th colspan="6">TOPLAM · ${l.length} çek</th><th style="text-align:right; color:var(--success); white-space:nowrap;">${formatMoney(toplamTutar(l))}</th><th colspan="2"></th></tr>`;
+    }
+
+    // ----- Rapor 3: tamamlanan çekler -----
+    function bitenSonuc(c) { return c.durum === 'İade Edildi' ? 'iade' : (c.islem_turu === 'Alınan Çek' ? 'tahsil' : 'odeme'); }
+
+    function renderBitenRapor() {
+        const biten = g_cekler.filter(c => c.durum === 'Ödendi' || c.durum === 'İade Edildi');
+        const sec = document.getElementById('bitenAy'), onceki = sec.value;
+        const aylar = [...new Set(biten.map(c => ayAnahtari(c.vade_tarihi)))].sort().reverse();
+        sec.innerHTML = '<option value="ALL">Tüm aylar</option>' + aylar.map(k => `<option value="${k}">${ayEtiketi(k)}</option>`).join('');
+        sec.value = aylar.includes(onceki) ? onceki : 'ALL';
+
+        const tur = document.getElementById('bitenTur').value, ara = sade(document.getElementById('bitenArama').value.trim());
+        const l = vadeSirala(biten.filter(c => (tur === 'ALL' || bitenSonuc(c) === tur) && (sec.value === 'ALL' || ayAnahtari(c.vade_tarihi) === sec.value) && raporAra(c, ara)), true);
+        raporVeri.biten = l;
+        const rozet = { tahsil: '<span class="badge badge-kasa">Tahsil edildi</span>', odeme: '<span class="badge badge-kendi">Ödendi</span>', iade: '<span class="badge badge-gri">İade edildi</span>' };
+        document.getElementById('tbodyOdendi').innerHTML = l.map(c => `<tr><td>${cekNoYaz(c)}</td><td>${esc(c.cari_unvan)}</td><td>${rozet[bitenSonuc(c)]}</td><td>${esc(c.banka_adi || '-')}</td><td>${formatDate(c.vade_tarihi)}</td><td style="text-align:right; font-weight:700;">${formatMoney(c.tutar)}</td><td style="text-align:right;">${islemButonu(c.id)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty-message">Bu seçime uyan çek yok.</td></tr>';
+        const satir = (ad, t, renk) => { const x = l.filter(c => bitenSonuc(c) === t); return x.length ? `<tr><th colspan="5">${ad} · ${x.length} çek</th><th style="text-align:right; color:${renk}; white-space:nowrap;">${formatMoney(toplamTutar(x))}</th><th></th></tr>` : ''; };
+        document.getElementById('tfootOdendi').innerHTML = satir('TAHSİL EDİLEN', 'tahsil', 'var(--success)') + satir('ÖDENEN', 'odeme', 'var(--danger)') + satir('İADE', 'iade', 'var(--muted)');
+    }
+
+    function raporPdf(tur) {
+        const ad = id => { const e = document.getElementById(id); return e.options[e.selectedIndex].text; };
+        const baslik = tur === 'varlik' ? `Elimizdeki Çekler - ${ad('varlikDurum')}` : `Tamamlanan Çekler - ${ad('bitenTur')} - ${ad('bitenAy')}`;
+        metricSonVeri = { baslik, data: raporVeri[tur] };
+        metricPdfAl();
+    }
+
+    // ================= ÇEK BİLGİ PENCERESİ =================
+    function cekBilgiAc(id) {
+        const c = g_cekler.find(x => x.id == id);
+        if (!c) return alert('Bu çek kayıtlarda bulunamadı.');
+        const alinan = c.islem_turu === 'Alınan Çek', v = kimeVerildi(c), yok = 'Tarihi kayıtlı değil';
+        const durumlar = { 'Kasada': ['badge-kasa', 'Kasada'], 'Tahsilde': ['badge-tahsil', 'Bankada tahsilde'], 'Ciro Edildi': ['badge-tahsil', 'Cariye verildi'], 'Kredi Ödemesi': ['badge-tahsil', 'Kredi ödemesi'], 'Ödenecek': ['badge-kendi', 'Ödenecek'], 'Ödendi': ['badge-gri', alinan ? 'Tahsil edildi' : 'Ödendi'], 'İade Edildi': ['badge-gri', 'İade edildi'] };
+        const [sinif, durumAd] = durumlar[c.durum] || ['badge-gri', c.durum];
+        const kayit = c.olusturma_tarihi ? formatDate(String(c.olusturma_tarihi).split('T')[0]) : '';
+        const kutu = (e, d, a) => `<div class="cb-kutu"><div class="e">${e}</div><div class="d">${esc(d)}</div><div class="a">${a}</div></div>`;
+
+        const gelis = alinan
+            ? kutu('Kimden aldık', c.cari_unvan, girisTarihi(c) ? 'Aldığımız tarih: ' + formatDate(girisTarihi(c)) : yok + (kayit ? `<br>Sisteme girildi: ${kayit}` : ''))
+            : kutu('Nereden', 'Kendi çekimiz', esc(c.banka_adi || ''));
+        let gidis;
+        if (c.durum === 'İade Edildi') gidis = kutu('Kime iade edildi', c.banka_bilgisi || c.cari_unvan, c.cikis_tarihi ? 'İade tarihi: ' + formatDate(c.cikis_tarihi) : yok);
+        else if (v) gidis = kutu(v.tip === 'cari' ? 'Kime verdik' : 'Hangi bankaya verdik', v.ad, v.tarih ? 'Çıkış tarihi: ' + formatDate(v.tarih) : 'Çıkış tarihi kayıtlı değil');
+        else gidis = kutu('Nereye çıktı', c.durum === 'Kasada' ? 'Henüz çıkmadı' : 'Kayıtlı değil', c.durum === 'Kasada' ? 'Çek kasada duruyor' : '');
+
+        const bitti = c.durum === 'Ödendi' || c.durum === 'İade Edildi', g = calcDays(c.vade_tarihi);
+        const satir = (a, b) => b ? `<div class="cb-satir"><span>${a}</span><strong>${b}</strong></div>` : '';
+        const taslaklar = g_taslaklar.filter(t => (t.cekler || []).some(x => x.id === c.id)).map(t => t.cari_unvan || 'Cari seçilmemiş taslak');
+        document.getElementById('cekBilgiBaslik').innerText = 'Çek No: ' + c.cek_no;
+        document.getElementById('cekBilgiIcerik').innerHTML = `
+            <div class="cb-ust"><div class="cb-tutar">${formatMoney(c.tutar)}</div><span class="badge ${sinif}">${esc(durumAd)}</span></div>
+            <div class="cb-yol">${gelis}${gidis}</div>
+            ${satir('Vade tarihi', formatDate(c.vade_tarihi) + (bitti ? '' : g < 0 ? ' (gecikti)' : g === 0 ? ' (bugün)' : ` (${g} gün kaldı)`))}
+            ${alinan ? satir('Çekin bankası', esc(c.banka_adi)) : ''}
+            ${satir('Kayıtlı taslak', esc(taslaklar.join(', ')))}
+            ${satir('Sisteme ekleyen', esc(c.ekleyen_kullanici))}
+            ${satir('Son işlem yapan', c.son_duzenleyen_kullanici ? esc(c.son_duzenleyen_kullanici) + (c.guncelleme_tarihi ? ' · ' + formatDate(String(c.guncelleme_tarihi).split('T')[0]) : '') : '')}`;
+        openModal('modalCekBilgi');
     }
 
     // Çekin çıkış (elden çıkma) tarihini bulur
@@ -1161,103 +1402,6 @@ async function oturumAl() {
         const t = c.cikis_tarihi || c.guncelleme_tarihi;
         if (!t) return null;
         return String(t).split('T')[0];
-    }
-
-    // Bir çek "çıkmış" sayılır mı? (bankaya tahsile, cariye ciro, kendi çekimiz)
-    function cikmisMi(c) {
-        return c.durum === 'Tahsilde' || c.durum === 'Ciro Edildi' || c.durum === 'Kredi Ödemesi' || c.islem_turu === 'Kendi Çekimiz';
-    }
-
-    function renderHareketRaporu() {
-        const gruplar = {};
-        let genelGirenTop = 0, genelGirenAdet = 0, genelCikanTop = 0, genelCikanAdet = 0;
-
-        const grupAl = (key, etiket, sira) => {
-            if(!gruplar[key]) gruplar[key] = { etiket, sira, girenTop: 0, girenAdet: 0, cikanTop: 0, cikanAdet: 0 };
-            return gruplar[key];
-        };
-
-        g_cekler.forEach(c => {
-            const tutar = Number(c.tutar) || 0;
-
-            // --- GİRİŞ: cariden alınan çekler ---
-            if(c.islem_turu === 'Alınan Çek') {
-                const gt = girisTarihi(c);
-                let key, etiket, sira;
-                if(gt) {
-                    const d = new Date(gt);
-                    key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-                    etiket = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
-                    sira = d.getTime();
-                } else {
-                    key = '0000-tarihsiz'; etiket = 'Tarihi Belirtilmemiş'; sira = 0;
-                }
-                const g = grupAl(key, etiket, sira);
-                g.girenTop += tutar; g.girenAdet++;
-                genelGirenTop += tutar; genelGirenAdet++;
-            }
-
-            // --- ÇIKIŞ: elden çıkan çekler ---
-            if(cikmisMi(c)) {
-                const ct = cikisTarihi(c) || girisTarihi(c);
-                let key, etiket, sira;
-                if(ct) {
-                    const d = new Date(ct);
-                    key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-                    etiket = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
-                    sira = d.getTime();
-                } else {
-                    key = '0000-tarihsiz'; etiket = 'Tarihi Belirtilmemiş'; sira = 0;
-                }
-                const g = grupAl(key, etiket, sira);
-                g.cikanTop += tutar; g.cikanAdet++;
-                genelCikanTop += tutar; genelCikanAdet++;
-            }
-        });
-
-        const tbody = document.getElementById('tbodyHareketRapor');
-        const tfoot = document.getElementById('tfootHareketRapor');
-        const sirali = Object.keys(gruplar).sort().reverse();
-
-        if(sirali.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:26px;">Henüz kayıt bulunmuyor.</td></tr>';
-            tfoot.innerHTML = '';
-            return;
-        }
-
-        tbody.innerHTML = sirali.map(k => {
-            const g = gruplar[k];
-            const net = g.girenTop - g.cikanTop;
-            return `<tr>
-                <td style="font-weight:600;">${g.etiket}</td>
-                <td style="text-align:right;"><strong style="color:var(--success); font-size:14px;">${formatMoney(g.girenTop)}</strong><br><span style="font-size:11px; color:#94a3b8;">${g.girenAdet} adet</span></td>
-                <td style="text-align:right;"><strong style="color:var(--danger); font-size:14px;">${formatMoney(g.cikanTop)}</strong><br><span style="font-size:11px; color:#94a3b8;">${g.cikanAdet} adet</span></td>
-                <td style="text-align:right;"><strong style="color:${net >= 0 ? 'var(--success)' : 'var(--danger)'}; font-size:14px;">${net >= 0 ? '+' : ''}${formatMoney(net)}</strong></td>
-            </tr>`;
-        }).join('');
-
-        const genelNet = genelGirenTop - genelCikanTop;
-        tfoot.innerHTML = `<tr>
-            <th style="padding:15px;">GENEL TOPLAM</th>
-            <th style="text-align:right; background:var(--success-bg); color:var(--success); padding:15px;">${formatMoney(genelGirenTop)}<br><span style="font-size:11px; font-weight:400; color:#64748b;">${genelGirenAdet} adet</span></th>
-            <th style="text-align:right; background:var(--danger-bg); color:var(--danger); padding:15px;">${formatMoney(genelCikanTop)}<br><span style="font-size:11px; font-weight:400; color:#64748b;">${genelCikanAdet} adet</span></th>
-            <th style="text-align:right; background:#f1f5f9; color:${genelNet >= 0 ? 'var(--success)' : 'var(--danger)'}; padding:15px;">${genelNet >= 0 ? '+' : ''}${formatMoney(genelNet)}</th>
-        </tr>`;
-    }
-
-    function renderIstatistikler() {
-        let groups = {}; let genelAlinanTop = 0, genelAlinanAdet = 0, genelTedarikciTop = 0, genelTedarikciAdet = 0, genelBankaTop = 0, genelBankaAdet = 0;
-        g_cekler.forEach(c => {
-            let d = new Date(c.vade_tarihi); let key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2, '0')}`;
-            if(!groups[key]) groups[key] = { label: `${monthNames[d.getMonth()]} ${d.getFullYear()}`, alinanTop: 0, alinanAdet: 0, tedarikciTop: 0, tedarikciAdet: 0, bankaTop: 0, bankaAdet: 0 };
-            if(c.islem_turu === 'Alınan Çek') { groups[key].alinanTop += Number(c.tutar); groups[key].alinanAdet++; genelAlinanTop += Number(c.tutar); genelAlinanAdet++; }
-            if(c.durum === 'Ciro Edildi' || (c.islem_turu === 'Kendi Çekimiz' && (!c.banka_bilgisi || c.banka_bilgisi === ''))) { groups[key].tedarikciTop += Number(c.tutar); groups[key].tedarikciAdet++; genelTedarikciTop += Number(c.tutar); genelTedarikciAdet++; }
-            if(c.durum === 'Tahsilde' || c.durum === 'Kredi Ödemesi') { groups[key].bankaTop += Number(c.tutar); groups[key].bankaAdet++; genelBankaTop += Number(c.tutar); genelBankaAdet++; }
-        });
-        let sortedKeys = Object.keys(groups).sort().reverse(); let tbody = document.getElementById('tbodyIstatistik'); let tfoot = document.getElementById('tfootIstatistik'); tbody.innerHTML = '';
-        if(sortedKeys.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Kayıt bulunamadı.</td></tr>'; tfoot.innerHTML = ''; return; }
-        sortedKeys.forEach(k => { let g = groups[k]; tbody.innerHTML += `<tr><td style="font-weight:bold; padding: 12px; border-bottom: 1px solid #eee;">${g.label}</td><td style="text-align:right; color:var(--success); padding: 12px;"><strong>${formatMoney(g.alinanTop)}</strong> <br><span style="font-size:11px;color:#666;">${g.alinanAdet} Adet</span></td><td style="text-align:right; color:#d35400; padding: 12px;"><strong>${formatMoney(g.tedarikciTop)}</strong> <br><span style="font-size:11px;color:#666;">${g.tedarikciAdet} Adet</span></td><td style="text-align:right; color:var(--primary); padding: 12px;"><strong>${formatMoney(g.bankaTop)}</strong> <br><span style="font-size:11px;color:#666;">${g.bankaAdet} Adet</span></td></tr>`; });
-        tfoot.innerHTML = `<tr><th style="background:#f1f5f9; padding: 15px;">GENEL TOPLAM</th><th style="text-align:right; background:#eafaf1; color:var(--success); padding: 15px;">${formatMoney(genelAlinanTop)}<br><span style="font-size:11px;color:#666;">${genelAlinanAdet} Adet</span></th><th style="text-align:right; background:#fef9e7; color:#d35400; padding: 15px;">${formatMoney(genelTedarikciTop)}<br><span style="font-size:11px;color:#666;">${genelTedarikciAdet} Adet</span></th><th style="text-align:right; background:#eaf2f8; color:var(--primary); padding: 15px;">${formatMoney(genelBankaTop)}<br><span style="font-size:11px;color:#666;">${genelBankaAdet} Adet</span></th></tr>`;
     }
 
     async function dbYeniCariEkle() {
@@ -1437,10 +1581,11 @@ async function oturumAl() {
     function cariEkstresiAc(unvan) {
         const cari = g_cariler.find(c => c.unvan === unvan);
         if (!cari) return alert('Bu cari kayıtlı değil: ' + unvan);
+        document.getElementById('cariArama').value = ''; cariListeFiltrele();
         openModal('modalCariYonetim');
         setTimeout(() => {
             document.querySelectorAll('.cari-item').forEach(el => {
-                if (el.innerText === unvan) { el.classList.add('active'); el.scrollIntoView({ block: 'center' }); }
+                if (el.textContent === unvan) { el.classList.add('active'); el.scrollIntoView({ block: 'center' }); }
                 else el.classList.remove('active');
             });
             cariEkstreGoster(cari);
@@ -1463,6 +1608,26 @@ async function oturumAl() {
         return c.cari_unvan === unvan && c.islem_turu !== 'Alınan Çek';
     }
 
+    // Büyük/küçük harf ve Türkçe karakter farkını yok sayar: "kultur" yazınca "KÜLTÜR" bulunur
+    function sade(m) {
+        return String(m ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function cariListeFiltrele() {
+        const ara = sade(document.getElementById('cariArama').value.trim());
+        const kutu = document.getElementById('cariListContainer');
+        let bulunan = 0;
+        kutu.querySelectorAll('.cari-item').forEach(el => {
+            const uyar = sade(el.textContent).includes(ara);
+            el.style.display = uyar ? '' : 'none';
+            if (uyar) bulunan++;
+        });
+        let bos = document.getElementById('cariAramaBos');
+        if (!bos) { bos = document.createElement('div'); bos.id = 'cariAramaBos'; bos.style.cssText = 'padding:15px; color:#94a3b8; font-size:13px;'; bos.innerText = 'Bu isimde cari yok.'; }
+        kutu.appendChild(bos);
+        bos.style.display = (bulunan || !ara) ? 'none' : '';
+    }
+
     function renderCariler() {
         const container = document.getElementById('cariListContainer');
         if (g_cariler.length === 0) { container.innerHTML = '<div style="padding:15px; color:#94a3b8; font-size:13px;">Kayıtlı cari yok.</div>'; return; }
@@ -1476,8 +1641,10 @@ async function oturumAl() {
                 this.classList.add('active');
                 cariEkstreGoster(cari);
             };
+            if (seciliCari && seciliCari.id === cari.id) div.classList.add('active');
             container.appendChild(div);
         });
+        cariListeFiltrele();
         // Açık olan cari varsa tazele
         if (seciliCari) {
             const guncel = g_cariler.find(c => c.id === seciliCari.id);
@@ -1693,7 +1860,7 @@ async function oturumAl() {
             else durumBadge = `<span class="badge badge-gri">${c.durum}</span>`;
 
             return `<tr${tamamlandi ? ' style="opacity:.55;"' : ''}>
-                <td><strong>${c.cek_no}</strong></td>
+                <td>${cekNoYaz(c)}</td>
                 <td style="color:${renk}; font-weight:600; font-size:12px;">${alinan ? 'Alınan' : (c.durum === 'Ciro Edildi' ? 'Ciro' : 'Verilen')}</td>
                 <td style="color:var(--muted);">${gt ? formatDate(gt) : '<span style="color:#cbd5e1;">—</span>'}</td>
                 <td style="text-align:center; font-weight:600;">${vadeGun !== null && vadeGun >= 0 ? vadeGun + ' gün' : '<span style="color:#cbd5e1;">—</span>'}</td>
@@ -1722,16 +1889,92 @@ async function oturumAl() {
 
     // ================= EKSTRE PDF =================
     // ================= TASLAK ÇIKIŞ (ONAY İÇİN — SİSTEMİ DEĞİŞTİRMEZ) =================
-    let taslakCekListesi = [];   // { cekNo, tutar, vadeStr }
+    let taslakCekListesi = [];   // { id (kasadaki çekse), cekNo, tutar, vadeStr }
+    let g_taslaklar = [];        // veritabanındaki kayıtlı taslaklar
+    let acikTaslakId = null;     // şu an düzenlenen kayıtlı taslak
+    let taslakDegisti = false;
 
-    function taslakModalAc() {
-        taslakCekListesi = [];
-        document.getElementById('taslakCariSecim').value = '';
-        document.getElementById('taslakNot').value = '';
+    async function taslaklariYukle() {
+        const { data, error } = await db.from('cek_taslaklar').select('*').order('guncelleme_tarihi', { ascending: false });
+        if (error) { alert('Kayıtlı taslaklar yüklenemedi: ' + error.message); return; }
+        g_taslaklar = data || [];
+    }
+
+    async function taslakModalAc() {
+        taslakFormuDoldur(null);
+        openModal('modalTaslakCikis');
+        await taslaklariYukle();
+        taslakTabloYaz();
+    }
+
+    function taslakVazgecilebilir() { return !taslakDegisti || confirm('Kaydetmediğiniz değişiklikler var. Kaydetmeden devam edilsin mi?'); }
+    function taslakKapat() { if (taslakVazgecilebilir()) { taslakDegisti = false; closeModal('modalTaslakCikis'); } }
+    function taslakYeni() { if (taslakVazgecilebilir()) taslakFormuDoldur(null); }
+    function taslakAc(id) { if (id !== acikTaslakId && taslakVazgecilebilir()) taslakFormuDoldur(g_taslaklar.find(t => t.id === id)); }
+
+    function taslakFormuDoldur(t) {
+        acikTaslakId = t ? t.id : null;
+        // Kasadaki çeklerin tutar ve vadesi güncel kayıttan okunur
+        taslakCekListesi = (t ? t.cekler || [] : []).map(x => {
+            const c = x.id && g_cekler.find(y => y.id === x.id);
+            return c ? { id: c.id, cekNo: c.cek_no, tutar: Number(c.tutar), vadeStr: c.vade_tarihi } : { ...x };
+        });
+        const sec = document.getElementById('taslakCariSecim'), ad = (t && t.cari_unvan) || '';
+        if (ad && ![...sec.options].some(o => o.value === ad)) sec.add(new Option(ad, ad));
+        sec.value = ad;
+        document.getElementById('taslakNot').value = (t && t.notlar) || '';
         document.getElementById('taslakEkleTuru').value = 'kasa';
         taslakEkleTuruDegisti();
+        taslakDegisti = false;
         taslakTabloYaz();
-        openModal('modalTaslakCikis');
+    }
+
+    async function taslakKaydet() {
+        if (!taslakCekListesi.length) return alert('Kaydetmek için listeye en az bir çek ekleyiniz.');
+        const btn = document.getElementById('btnTaslakKaydet');
+        const kayit = { cari_unvan: document.getElementById('taslakCariSecim').value || null, notlar: document.getElementById('taslakNot').value.trim() || null, cekler: taslakCekListesi, guncelleme_tarihi: new Date().toISOString() };
+        btn.disabled = true;
+        try {
+            const { data, error } = acikTaslakId
+                ? await db.from('cek_taslaklar').update(kayit).eq('id', acikTaslakId).select()
+                : await db.from('cek_taslaklar').insert([{ ...kayit, olusturan: aktifKullanici }]).select();
+            if (error) return alert('Taslak kaydedilemedi: ' + error.message);
+            if (!data || !data.length) { acikTaslakId = null; await taslaklariYukle(); taslakTabloYaz(); return alert('Bu taslak başka biri tarafından silinmiş. Tekrar "Taslağı Kaydet"e basarsanız yeni taslak olarak kaydedilir.'); }
+            acikTaslakId = data[0].id;
+            taslakDegisti = false;
+            await taslaklariYukle();
+            taslakTabloYaz();
+            alert('Taslak kaydedildi.');
+        } finally { btn.disabled = false; }
+    }
+
+    async function taslakSil(id) {
+        const t = g_taslaklar.find(x => x.id === id);
+        if (!t || !confirm(`Bu taslak silinsin mi?\n\n${t.cari_unvan || 'Cari seçilmemiş'} · ${(t.cekler || []).length} çek\n\nÇeklerin kendisi silinmez.`)) return;
+        const { error } = await db.from('cek_taslaklar').delete().eq('id', id);
+        if (error) return alert('Taslak silinemedi: ' + error.message);
+        g_taslaklar = g_taslaklar.filter(x => x.id !== id);
+        if (acikTaslakId === id) taslakFormuDoldur(null); else taslakTabloYaz();
+    }
+
+    function taslakKayitlariYaz() {
+        document.getElementById('taslakKayitListe').innerHTML = g_taslaklar.map(t => `<div class="taslak-kayit ${t.id === acikTaslakId ? 'acik' : ''}">
+                <div><strong>${esc(t.cari_unvan || 'Cari seçilmemiş')}</strong> · ${(t.cekler || []).length} çek · ${formatMoney(toplamTutar(t.cekler || []))}
+                <div class="a">${formatDate(String(t.guncelleme_tarihi).split('T')[0])}${t.olusturan ? ' · ' + esc(t.olusturan) : ''}${t.notlar ? ' · ' + esc(t.notlar) : ''}</div></div>
+                <div style="display:flex; gap:6px; flex-shrink:0;"><button class="btn btn-outline" onclick="taslakAc('${t.id}')">${t.id === acikTaslakId ? 'Açık' : 'Aç'}</button><button class="btn btn-sil" title="Taslağı sil" onclick="taslakSil('${t.id}')"><i class="fa-solid fa-trash"></i></button></div>
+            </div>`).join('') || '<div style="font-size:12.5px; color:var(--faint);">Kayıtlı taslak yok.</div>';
+        document.getElementById('taslakDurumYazi').innerText = acikTaslakId ? 'Kayıtlı taslağı düzenliyorsunuz' : 'Yeni taslak';
+    }
+
+    // Kasadaki çekler: bu listeye eklenen çek çıkmaz, başka taslakta olan çek seçilemez
+    function taslakKasaListesiYaz() {
+        const listede = new Set(taslakCekListesi.map(x => x.id).filter(Boolean)), baska = {};
+        g_taslaklar.forEach(t => { if (t.id !== acikTaslakId) (t.cekler || []).forEach(x => { if (x.id) baska[x.id] = t.cari_unvan || 'cari seçilmemiş'; }); });
+        document.getElementById('taslakKasaCekListesi').innerHTML = '<option value="">Çek Seçiniz...</option>' +
+            vadeSirala(g_cekler.filter(c => c.durum === 'Kasada' && !listede.has(c.id))).map(c => {
+                const g = calcDays(c.vade_tarihi);
+                return `<option value="${c.id}" ${baska[c.id] ? 'disabled' : ''}>${baska[c.id] ? `[${esc(baska[c.id])} taslağında] ` : ''}${formatDate(c.vade_tarihi)} (${g < 0 ? 'gecikti' : g === 0 ? 'bugün' : g + ' gün'}) · ${formatMoney(c.tutar)} · No: ${esc(c.cek_no)} · ${esc(c.cari_unvan)}</option>`;
+            }).join('');
     }
 
     function taslakEkleTuruDegisti() {
@@ -1745,15 +1988,12 @@ async function oturumAl() {
 
     function taslakCekEkle() {
         const tur = document.getElementById('taslakEkleTuru').value;
-        let cekNo, tutar, vadeStr;
+        let id = null, cekNo, tutar, vadeStr;
 
         if (tur === 'kasa') {
-            const select = document.getElementById('taslakKasaCekListesi');
-            const opt = select.options[select.selectedIndex];
-            if (!opt || !opt.value) return alert('Kasadan bir çek seçiniz.');
-            cekNo = opt.getAttribute('data-cekno');
-            tutar = parseFloat(opt.getAttribute('data-tutar'));
-            vadeStr = opt.getAttribute('data-vade');
+            const c = g_cekler.find(x => x.id === document.getElementById('taslakKasaCekListesi').value);
+            if (!c) return alert('Kasadan bir çek seçiniz.');
+            id = c.id; cekNo = c.cek_no; tutar = Number(c.tutar); vadeStr = c.vade_tarihi;
         } else {
             cekNo = document.getElementById('taslakManuelCekNo').value.trim();
             tutar = tutarOku(document.getElementById('taslakManuelTutar').value);
@@ -1763,11 +2003,12 @@ async function oturumAl() {
             if (!vadeStr) return alert('Vade tarihi seçiniz.');
         }
 
-        if (taslakCekListesi.some(c => c.cekNo === cekNo)) {
+        if (taslakCekListesi.some(c => id && c.id ? c.id === id : c.cekNo === cekNo)) {
             return alert(`"${cekNo}" numaralı çek zaten listede.`);
         }
 
-        taslakCekListesi.push({ cekNo, tutar, vadeStr });
+        taslakCekListesi.push({ id, cekNo, tutar, vadeStr });
+        taslakDegisti = true;
 
         // Girdi alanlarını temizle
         document.getElementById('taslakKasaCekListesi').value = '';
@@ -1780,16 +2021,20 @@ async function oturumAl() {
 
     function taslakCekCikar(index) {
         taslakCekListesi.splice(index, 1);
+        taslakDegisti = true;
         taslakTabloYaz();
     }
 
     function taslakListesiTemizle() {
         if (taslakCekListesi.length && !confirm('Listedeki tüm çekler kaldırılsın mı?')) return;
         taslakCekListesi = [];
+        taslakDegisti = true;
         taslakTabloYaz();
     }
 
     function taslakTabloYaz() {
+        taslakKayitlariYaz();
+        taslakKasaListesiYaz();
         const tbody = document.getElementById('taslakCekTablosu');
         const bugun = new Date(); bugun.setHours(0,0,0,0);
 
@@ -1807,9 +2052,11 @@ async function oturumAl() {
             const gunFarki = Math.round((vadeTarihi - bugun) / 86400000);
             toplamTutar += c.tutar;
             agirlikliToplam += c.tutar * gunFarki;
+            const kayit = c.id ? g_cekler.find(x => x.id === c.id) : null;
+            const uyari = !c.id ? '' : !kayit ? 'Bu çek sistemden silinmiş' : kayit.durum !== 'Kasada' ? 'Artık kasada değil: ' + esc(kayit.durum) : '';
             const gunRenk = gunFarki < 0 ? 'var(--danger)' : (gunFarki < 30 ? 'var(--warning)' : 'var(--success)');
             return `<tr>
-                <td>${c.cekNo}</td>
+                <td>${kayit ? cekNoYaz(kayit) : esc(c.cekNo)}${uyari ? `<div style="font-size:11px; color:var(--danger); font-weight:600;">${uyari}</div>` : ''}</td>
                 <td style="text-align:right; font-weight:600;">${formatMoney(c.tutar)}</td>
                 <td>${formatDate(c.vadeStr)}</td>
                 <td style="text-align:right; color:${gunRenk}; font-weight:600;">${gunFarki < 0 ? 'Gecikti' : gunFarki + ' gün'}</td>
@@ -1953,7 +2200,6 @@ async function oturumAl() {
 
         const dosyaAdi = `Taslak_Onay_${cariAdi.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ ]/g,'').replace(/\s+/g,'_')}_${tarihStr.replace(/\./g,'-')}.pdf`;
         pdfYazdir(kapsayici, dosyaAdi, false);
-        closeModal('modalTaslakCikis');
     }
 
     function cariEkstrePdf() {
@@ -2179,7 +2425,7 @@ async function oturumAl() {
 
         kutu.innerHTML = `<div style="font-weight:700; color:var(--primary); margin-bottom:6px;">İade edilecek çek</div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px 14px; color:var(--secondary);">
-                <div>Çek No: <strong>${c.cek_no}</strong></div>
+                <div>Çek No: ${cekNoYaz(c)}</div>
                 <div>Cari: <strong>${c.cari_unvan}</strong></div>
                 <div>Tutar: <strong>${formatMoney(c.tutar)}</strong></div>
                 <div>Vade: <strong>${formatDate(c.vade_tarihi)}</strong></div>
@@ -2315,7 +2561,6 @@ async function oturumAl() {
                 kasaOps += `<option value="${c.id}" data-cekno="${c.cek_no}" data-tutar="${c.tutar}" data-vade="${c.vade_tarihi}">${formatDate(c.vade_tarihi)} (${gunMetni}) · ${formatMoney(c.tutar)} · No: ${c.cek_no} · ${c.cari_unvan}</option>`;
             });
         document.getElementById('kasaCekListesi').innerHTML = kasaOps;
-        document.getElementById('taslakKasaCekListesi').innerHTML = kasaOps;
     }
 
     async function dbCekGirisKaydet() {
@@ -2364,39 +2609,29 @@ async function oturumAl() {
     }
 
     function renderAylikRapor() {
-        let aylar = {};
+        const el = document.getElementById('aylikRaporListe');
+        const acik = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.ay)), ilk = !el.children.length;
+        const aylar = {}, genel = { tahsil: [], odeme: [] };
         g_cekler.filter(c => c.durum === 'Ödendi').forEach(c => {
-            let d = new Date(c.vade_tarihi);
-            let ayYil = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
-            if(!aylar[ayYil]) aylar[ayYil] = { tahsilat: 0, odeme: 0, sortKey: d.getTime() };
-            
-            if(c.islem_turu === 'Alınan Çek') aylar[ayYil].tahsilat += Number(c.tutar);
-            if(c.islem_turu === 'Kendi Çekimiz' || c.islem_turu === 'Verilen Çek') aylar[ayYil].odeme += Number(c.tutar);
+            const t = bitenSonuc(c);
+            (aylar[ayAnahtari(c.vade_tarihi)] ??= { tahsil: [], odeme: [] })[t].push(c);
+            genel[t].push(c);
         });
-        
-        let html = '';
-        let sortedAylar = Object.keys(aylar).sort((a,b) => aylar[b].sortKey - aylar[a].sortKey);
-        
-        if(sortedAylar.length === 0) {
-            document.getElementById('aylikRaporGrid').innerHTML = '<div style="color:#999; grid-column: 1 / -1; text-align:center;">Tamamlanan çek bulunmamaktadır.</div>';
-            return;
-        }
-        
-        sortedAylar.forEach(ay => {
-            let data = aylar[ay];
-            html += `<div style="background:#fff; border:1px solid var(--border); border-radius:11px; padding:16px; box-shadow:var(--shadow);">
-                <h3 style="margin:0 0 11px 0; color:var(--text); font-size:14px; border-bottom:1px solid var(--border); padding-bottom:9px; font-weight:700;">${ay}</h3>
-                <div style="display:flex; justify-content:space-between; margin-bottom:8px; align-items:center;">
-                    <span style="font-size:12px; color:var(--muted);">Tahsil Edilen</span>
-                    <span style="font-size:14px; font-weight:700; color:var(--success);">${formatMoney(data.tahsilat)}</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:12px; color:var(--muted);">Ödenen</span>
-                    <span style="font-size:14px; font-weight:700; color:var(--danger);">${formatMoney(data.odeme)}</span>
-                </div>
-            </div>`;
-        });
-        document.getElementById('aylikRaporGrid').innerHTML = html;
+        const sirali = Object.keys(aylar).sort().reverse();
+        if (!sirali.length) { el.innerHTML = '<div class="empty-message">Henüz tahsil edilen veya ödenen çek yok.</div>'; return; }
+
+        const tablo = (baslik, l, renk) => `<div><h4 style="color:${renk};">${baslik}</h4>${l.length ? `<div class="tablo-sarmal"><table class="cek-table">
+                <thead><tr><th>Çek No</th><th>Cari</th><th>Vade</th><th style="text-align:right;">Tutar</th></tr></thead>
+                <tbody>${vadeSirala(l).map(c => `<tr><td>${cekNoYaz(c)}</td><td>${esc(c.cari_unvan)}</td><td style="white-space:nowrap;">${formatDate(c.vade_tarihi)}</td><td style="text-align:right; font-weight:600; white-space:nowrap;">${formatMoney(c.tutar)}</td></tr>`).join('')}</tbody>
+                <tfoot><tr><th colspan="3">Toplam · ${l.length} çek</th><th style="text-align:right; color:${renk};">${formatMoney(toplamTutar(l))}</th></tr></tfoot></table></div>`
+            : '<div style="font-size:12.5px; color:var(--faint); padding:8px 0;">Bu ay çek yok.</div>'}</div>`;
+        const ozet = (ad, l, renk) => `<span><span class="s">${ad} · ${l.length} çek</span><strong style="color:${renk};">${formatMoney(toplamTutar(l))}</strong></span>`;
+
+        el.innerHTML = sirali.map((k, i) => `<details class="ay-blok" data-ay="${k}" ${(ilk ? i === 0 : acik.has(k)) ? 'open' : ''}>
+                <summary><span class="ay-ad">${ayEtiketi(k)}</span>${ozet('Tahsil edilen', aylar[k].tahsil, 'var(--success)')}${ozet('Ödenen', aylar[k].odeme, 'var(--danger)')}<i class="fa-solid fa-chevron-down ok"></i></summary>
+                <div class="ay-ikili">${tablo('Tahsil Edilenler', aylar[k].tahsil, 'var(--success)')}${tablo('Ödenenler', aylar[k].odeme, 'var(--danger)')}</div>
+            </details>`).join('') +
+            `<div class="genel-serit"><span class="ay-ad">GENEL TOPLAM</span>${ozet('Tahsil edilen', genel.tahsil, '#6ee7b7')}${ozet('Ödenen', genel.odeme, '#fca5a5')}<span></span></div>`;
     }
 
     // ================= ÇIKIŞ YAPILANLAR LİSTESİ =================
@@ -2475,7 +2710,7 @@ async function oturumAl() {
         document.getElementById('tbodyCikis').innerHTML = liste.length
             ? liste.map(c => `<tr>
                 <td><strong>${cikisTarihiYaz(c)}</strong></td>
-                <td>${c.cek_no}</td>
+                <td>${cekNoYaz(c)}</td>
                 <td>${c.cari_unvan}</td>
                 <td>${c.banka_bilgisi || '-'}<div style="font-size:10.5px; color:var(--faint);">${durumEtiket[c.durum] || c.durum}</div></td>
                 <td style="text-align:center; font-weight:600; color:var(--accent);">${cikisVadeYaz(c)}</td>
@@ -2489,10 +2724,10 @@ async function oturumAl() {
     function renderTablolarVeMetrikler() {
         let topKasa = 0, topTahsil = 0, topOdenecek = 0;
         let gundemTahsilToplam = 0, gundemOdenecekToplam = 0;
-        let htmlVarlik = '', htmlOdenecek = '', htmlOdendi = ''; let htmlGundemTahsil = '', htmlGundemOdenecek = '';
+        let htmlOdenecek = ''; let htmlGundemTahsil = '', htmlGundemOdenecek = '';
         const currentMonth = new Date().getMonth(); const currentYear = new Date().getFullYear();
 
-        if(g_cekler.length === 0) { htmlVarlik = '<tr><td colspan="9" style="text-align:center; color:#999;">Kayıt bulunamadı.</td></tr>'; htmlOdenecek = '<tr><td colspan="9" style="text-align:center; color:#999;">Kayıt bulunamadı.</td></tr>'; }
+        if(g_cekler.length === 0) { htmlOdenecek = '<tr><td colspan="9" style="text-align:center; color:#999;">Kayıt bulunamadı.</td></tr>'; }
         
         g_cekler.forEach(c => {
             const gun = calcDays(c.vade_tarihi); const isThisMonth = (new Date(c.vade_tarihi).getMonth() === currentMonth && new Date(c.vade_tarihi).getFullYear() === currentYear);
@@ -2501,31 +2736,18 @@ async function oturumAl() {
             
             let islemHucre = islemButonu(c.id);
 
-            if(c.durum === 'Ödendi' || c.durum === 'İade Edildi') {
-                const iade = (c.durum === 'İade Edildi');
-                let typeColor = c.islem_turu === 'Alınan Çek' ? 'color: var(--success);' : 'color: var(--danger);';
-                const rozet = iade
-                    ? '<span class="badge" style="background:var(--warning-bg); color:var(--warning); border:1px solid var(--warning-line);">İade / Değişim</span>'
-                    : '<span class="badge badge-gri">Tamamlandı</span>';
-                htmlOdendi += `<tr><td>${c.cek_no}</td><td>${c.cari_unvan}</td><td style="${typeColor} font-weight:bold;">${c.islem_turu}</td><td>${formatDate(c.vade_tarihi)}</td><td style="text-align:right; font-weight:bold;">${formatMoney(c.tutar)}</td><td style="text-align:right;">${rozet}</td><td style="text-align:right;">${islemButonu(c.id)}</td></tr>`;
-            }
-
             if(c.durum === 'Kasada' || c.durum === 'Tahsilde') {
                 if(c.durum === 'Kasada') topKasa += Number(c.tutar); else topTahsil += Number(c.tutar);
-                let badge = c.durum === 'Kasada' ? `<span class="badge badge-kasa">Kasada</span>` : `<span class="badge badge-tahsil">Tahsilde (${c.banka_bilgisi || '-'})</span>`;
-                htmlVarlik += `<tr ${rowClass}><td>${c.cek_no}</td><td>${c.cari_unvan}</td><td>${c.banka_adi ? c.banka_adi : '-'}</td><td style="color:#7f8c8d; font-size:13px;">${girisTarihiYaz(c)}</td><td><strong>${formatDate(c.vade_tarihi)}</strong></td><td>${gunHtml}</td><td style="text-align:right; font-weight:bold; color:var(--success);">${formatMoney(c.tutar)}</td><td style="text-align:right;">${badge}</td><td style="text-align:right;">${islemHucre}</td></tr>`;
-                if(isThisMonth && c.durum === 'Tahsilde') { gundemTahsilToplam += Number(c.tutar); htmlGundemTahsil += `<div class="agenda-item"><div><strong>${c.cek_no}</strong> - ${c.cari_unvan}<br><span style="font-size:12px;color:var(--accent); font-weight:bold;">📍 ${c.banka_bilgisi || 'Banka'} (Tahsilde)</span></div><div style="text-align:right;"><span style="font-size:12px;color:#666;">${formatDate(c.vade_tarihi)}</span><br><strong style="color:var(--success);">${formatMoney(c.tutar)}</strong></div></div>`; }
+                if(isThisMonth && c.durum === 'Tahsilde') { gundemTahsilToplam += Number(c.tutar); htmlGundemTahsil += `<div class="agenda-item"><div>${cekNoYaz(c)} - ${c.cari_unvan}<br><span style="font-size:12px;color:var(--accent); font-weight:bold;">📍 ${c.banka_bilgisi || 'Banka'} (Tahsilde)</span></div><div style="text-align:right;"><span style="font-size:12px;color:#666;">${formatDate(c.vade_tarihi)}</span><br><strong style="color:var(--success);">${formatMoney(c.tutar)}</strong></div></div>`; }
             }
             if(c.durum === 'Ödenecek') {
                 topOdenecek += Number(c.tutar);
-                htmlOdenecek += `<tr ${rowClass}><td>${c.cek_no}</td><td>${c.cari_unvan}</td><td>${c.banka_adi || '-'}</td><td style="color:#7f8c8d; font-size:13px;">${cikisTarihiYaz(c)}</td><td style="text-align:center; font-weight:600; color:var(--accent);">${cikisVadeYaz(c)}</td><td><strong>${formatDate(c.vade_tarihi)}</strong></td><td style="text-align:right; font-weight:bold; color:var(--danger);">${formatMoney(c.tutar)}</td><td style="text-align:right;"><span class="badge badge-kendi">Ödenecek</span></td><td style="text-align:right;">${islemHucre}</td></tr>`;
-                if(isThisMonth) { gundemOdenecekToplam += Number(c.tutar); htmlGundemOdenecek += `<div class="agenda-item"><div><strong>${c.cek_no}</strong> - ${c.cari_unvan}<br><span style="font-size:12px;color:var(--danger); font-weight:bold;">🏦 ${c.banka_adi || 'Kendi Çekimiz'}</span></div><div style="text-align:right;"><span style="font-size:12px;color:#666;">${formatDate(c.vade_tarihi)}</span><br><strong style="color:var(--danger);">${formatMoney(c.tutar)}</strong></div></div>`; }
+                htmlOdenecek += `<tr ${rowClass}><td>${cekNoYaz(c)}</td><td>${c.cari_unvan}</td><td>${c.banka_adi || '-'}</td><td style="color:#7f8c8d; font-size:13px;">${cikisTarihiYaz(c)}</td><td style="text-align:center; font-weight:600; color:var(--accent);">${cikisVadeYaz(c)}</td><td><strong>${formatDate(c.vade_tarihi)}</strong></td><td style="text-align:right; font-weight:bold; color:var(--danger);">${formatMoney(c.tutar)}</td><td style="text-align:right;"><span class="badge badge-kendi">Ödenecek</span></td><td style="text-align:right;">${islemHucre}</td></tr>`;
+                if(isThisMonth) { gundemOdenecekToplam += Number(c.tutar); htmlGundemOdenecek += `<div class="agenda-item"><div>${cekNoYaz(c)} - ${c.cari_unvan}<br><span style="font-size:12px;color:var(--danger); font-weight:bold;">🏦 ${c.banka_adi || 'Kendi Çekimiz'}</span></div><div style="text-align:right;"><span style="font-size:12px;color:#666;">${formatDate(c.vade_tarihi)}</span><br><strong style="color:var(--danger);">${formatMoney(c.tutar)}</strong></div></div>`; }
             }
         });
 
-        document.getElementById('tbodyVarliklar').innerHTML = htmlVarlik; 
         document.getElementById('tbodyDuzenlenen').innerHTML = htmlOdenecek; 
-        document.getElementById('tbodyOdendi').innerHTML = htmlOdendi || '<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:22px;">Tamamlanan çek bulunmamaktadır.</td></tr>';
 
         const tahsilToplamHtml = gundemTahsilToplam > 0
             ? `<div style="margin-top:12px; padding-top:12px; border-top:2px solid var(--success); display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; font-weight:bold; color:var(--primary);">BU AY TOPLAM TAHSİLAT</span><span style="font-size:19px; font-weight:bold; color:var(--success);">${formatMoney(gundemTahsilToplam)}</span></div>`
@@ -2539,7 +2761,7 @@ async function oturumAl() {
         
         const toplamVarlik = topTahsil + topKasa;
         document.getElementById('metrikTahsilde').innerText = formatMoney(topTahsil); document.getElementById('metrikKasada').innerText = formatMoney(topKasa); document.getElementById('metrikToplamVarlik').innerText = formatMoney(toplamVarlik); document.getElementById('metrikOdenecek').innerText = "- " + formatMoney(topOdenecek);
-        document.getElementById('totalVarliklar').innerText = formatMoney(toplamVarlik); document.getElementById('totalDuzenlenen').innerText = formatMoney(topOdenecek);
+        document.getElementById('totalDuzenlenen').innerText = formatMoney(topOdenecek);
 
         // Adet bilgileri
         const adetTahsil = g_cekler.filter(c => c.durum === 'Tahsilde').length;
@@ -2557,8 +2779,10 @@ async function oturumAl() {
 
         updateCharts(toplamVarlik, topOdenecek);
 
+        renderBuAy();
         renderAylikRapor();
         renderTopListeler();
+        renderRaporlar();
     }
 
     function updateCharts(varlik, yukumluluk) {
@@ -2670,8 +2894,8 @@ async function oturumAl() {
     function autoFillCekNo() { const select = document.getElementById('kasaCekListesi'); const opt = select.options[select.selectedIndex]; if (opt.value === "") return; document.getElementById('cikisCekNo').value = opt.getAttribute('data-cekno'); document.getElementById('cikisTutar').value = tutarYaz(opt.getAttribute('data-tutar')); document.getElementById('cikisVade').value = opt.getAttribute('data-vade'); }
     function handleCikisHedefi() { const hedef = document.getElementById('cikisHedefi').value; document.getElementById('bankaListesiDiv').classList.add('hidden'); document.getElementById('cikisCariDiv').classList.add('hidden'); if (hedef === 'banka_tahsil' || hedef === 'banka_kredi') document.getElementById('bankaListesiDiv').classList.remove('hidden'); else if (hedef === 'tedarikci') document.getElementById('cikisCariDiv').classList.remove('hidden'); }
     function filterTable(inputId, tableId) {
-        let input = document.getElementById(inputId).value.toUpperCase(); let tr = document.getElementById(tableId).getElementsByTagName("tbody")[0].getElementsByTagName("tr");
-        for (let i = 0; i < tr.length; i++) { let td = tr[i].getElementsByTagName("td"); let match = false; for(let j=0; j<td.length; j++) { if(td[j] && td[j].innerText.toUpperCase().indexOf(input) > -1) { match = true; break; } } tr[i].style.display = match ? "" : "none"; }
+        const ara = sade(document.getElementById(inputId).value.trim());
+        document.querySelectorAll('#' + tableId + ' tbody tr').forEach(tr => { tr.style.display = sade(tr.innerText).includes(ara) ? '' : 'none'; });
     }
 
     let manuelCekler = [];
